@@ -1,0 +1,22 @@
+:root{--bg:#0f1720;--card:#0b1220;--muted:#9aa4b2;--accent:#00b4d8}
+*{box-sizing:border-box;font-family: -apple-system, BlinkMacSystemFont, "Hiragino Kaku Gothic ProN", "Segoe UI", Roboto, "Helvetica Neue", Arial;}
+body{margin:0;background:linear-gradient(180deg,#0b1220,#071021);color:#e6eef6;min-height:100vh;display:flex;align-items:stretch;justify-content:center}
+#app{width:100%;max-width:1400px;margin:20px;background:transparent}
+header{display:flex;align-items:center;justify-content:space-between;padding:12px 16px}
+header h1{margin:0;font-size:20px}
+.controls select, .controls button{margin-left:8px;padding:6px 10px;border-radius:8px;border:0}
+main{display:flex;gap:12px;padding:12px}
+.left, .right{width:300px;background:rgba(255,255,255,0.03);padding:12px;border-radius:10px}
+.chat{flex:1;display:flex;flex-direction:column;gap:8px}
+.dropzone{border:2px dashed rgba(255,255,255,0.06);padding:18px;text-align:center;border-radius:8px;cursor:pointer}
+.file-list{margin-top:8px;max-height:200px;overflow:auto}
+.messages{flex:1;background:rgba(255,255,255,0.02);border-radius:8px;padding:12px;overflow:auto}
+.message{margin-bottom:12px;padding:10px;border-radius:10px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+.message .meta{font-size:12px;color:var(--muted);margin-bottom:6px}
+.composer{display:flex;gap:8px;padding-top:8px}
+.composer textarea{flex:1;min-height:56px;border-radius:8px;padding:10px;border:0;background:rgba(255,255,255,0.02);color:inherit}
+.composer button{min-width:120px;border-radius:8px;padding:10px;background:var(--accent);border:0;color:#022}
+#video{width:100%;border-radius:8px;background:#000}
+#liveText{margin-top:8px;color:var(--accent);min-height:36px}
+footer{padding:12px;text-align:center;color:var(--muted)}
+@media (max-width:900px){main{flex-direction:column}.left,.right{width:100%}}

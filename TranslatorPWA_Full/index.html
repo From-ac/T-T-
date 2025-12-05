@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Translator PoC (PWA)</title>
+  <link rel="manifest" href="manifest.json" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <header>
+      <h1>Translator PoC</h1>
+      <div class="controls">
+        <select id="sourceLang"><option value="auto">自動検出</option><option value="en">英語</option><option value="ja">日本語</option></select>
+        <select id="targetLang"><option value="ja">日本語</option><option value="en">英語</option><option value="zh">中国語</option></select>
+        <button id="toggleCamera">カメラ翻訳</button>
+        <button id="clearChat">クリア</button>
+      </div>
+    </header>
+
+    <main>
+      <aside class="left">
+        <div class="dropzone" id="dropzone">ここにPDF/画像をドラッグ＆ドロップ（複数可）<br>またはファイル選択</div>
+        <input id="fileInput" type="file" multiple accept="image/*,application/pdf" />
+        <div class="file-list" id="fileList"></div>
+        <div class="settings">
+          <label><input type="checkbox" id="useTransformers" checked> オフライン翻訳 (transformers.js) を試みる</label>
+          <label><input type="checkbox" id="useOnlineFallback" checked> オンライン翻訳 API を許可 (fallback)</label>
+          <div id="modelStatus"></div>
+        </div>
+      </aside>
+
+      <section class="chat">
+        <div id="messages" class="messages"></div>
+        <div class="composer">
+          <textarea id="prompt" placeholder="翻訳指示（例：英語→日本語）。空欄で自動。"></textarea>
+          <button id="translateBtn">翻訳開始</button>
+        </div>
+      </section>
+
+      <aside class="right">
+        <h3>Live Camera</h3>
+        <video id="video" autoplay muted playsinline></video>
+        <canvas id="cameraPreview" style="display:none"></canvas>
+        <div id="liveText"></div>
+      </aside>
+    </main>
+
+    <footer>
+      <small>PoC — Tesseract.js（OCR）、pdf.js（PDF処理）、transformers.js（オフライン翻訳）/ オンラインAPIフォールバック</small>
+    </footer>
+  </div>
+
+  <!-- CDN libraries -->
+  <script src="https://cdn.jsdelivr.net/npm/tesseract.js@2.1.5/dist/tesseract.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.8.162/pdf.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@xenova/transformers/dist/transformers.min.js"></script>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>
